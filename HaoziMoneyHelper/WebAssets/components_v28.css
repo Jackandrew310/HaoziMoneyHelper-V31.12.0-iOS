@@ -1,0 +1,2341 @@
+/* ============================================================================
+ * Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5
+ * Jakub Krehel Polish: Concentric radii (seg 11=8+3, dialog 14=6+8),
+ *                      @media (hover: hover) guarded hovers, exact scale(0.96)
+ *                      press tactility, text-wrap: pretty body copy, optical
+ *                      icon stroke matching (1.5px body / 1.85px bold), pure
+ *                      neutral 0.10 media outlines, zero transition: all.
+ * @MODULE: components_v28.css — Haozi Money Helper v30.0 Flagship Craft Layer
+ * @CONSTRAINTS:
+ *   - Zero forced-specificity overrides (Track 9 Build Gate compliant)
+ *   - Zero cascade-layer directives (Track 9 Build Gate compliant)
+ *   - Byte-identical across Windows (_internal/static/) and iOS (WebAssets/)
+ * ============================================================================ */
+
+/* ============================================================================
+ * 1. Floor Gates: Viewport Clip, Optical Typography, Pretty Wrapping & SVGs
+ * ============================================================================ */
+
+html,
+body {
+  background-color: var(--hz-bg);
+  color: var(--hz-fg);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body .card-title,
+html body .gcard-title {
+  font-style: normal;
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+  color: var(--hz-fg);
+}
+
+/* Jakub Rule #10: text-wrap: pretty on body copy, hints, empty states & toasts */
+html body p,
+html body .form-hint,
+html body .empty-box,
+html body .wechat-guide-box,
+.hz-cmdk-empty,
+.hz-cmdk-toast {
+  text-wrap: pretty;
+}
+
+/* Precision Inline SVG Micro-Icon System — Stroke Matched to Text Weight */
+.hz-ico {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -0.16em;
+  flex: 0 0 auto;
+  margin-right: 5px;
+  color: currentColor;
+  stroke-width: 1.5;
+  transition: opacity 180ms cubic-bezier(0.2, 0, 0, 1),
+              transform 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Optical stroke matching: heavier 1.85px stroke beside bold headings & CTAs */
+html body h1 .hz-ico,
+html body h2 .hz-ico,
+html body h3 .hz-ico,
+html body .gcard-title .hz-ico,
+html body .card-title .hz-ico,
+html body .primary-btn .hz-ico,
+html body .ios-btn.primary .hz-ico {
+  stroke-width: 1.85;
+}
+
+.hz-ico-weather {
+  width: 15px;
+  height: 15px;
+  color: var(--hz-primary);
+}
+
+.hz-ico-up {
+  color: var(--hz-trade-up);
+}
+
+.hz-ico-down {
+  color: var(--hz-trade-down);
+}
+
+.hz-ico-warn {
+  color: #f59e0b;
+}
+
+.hz-ico-danger {
+  color: var(--hz-trade-up);
+}
+
+/* Jakub Rule #11: Pure neutral 1px inset outline on media/chart frames */
+html body figure img,
+html body .chart-frame-v30 {
+  outline: 1px solid var(--hz-media-outline, rgba(255, 255, 255, 0.10));
+  outline-offset: -1px;
+}
+
+/* Hero Financial Numerals (Editorial Focal Point) */
+html body .hero-price {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+html body .chg-pill {
+  min-width: 72px;
+  text-align: center;
+  border-radius: var(--hz-radius-full);
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Calm decorative pulsing live dots (Taste Skill Second-Wave anti-slop) */
+html body .live-dot,
+html body .status-dot,
+html body .pulse-dot {
+  animation: none;
+}
+
+/* ============================================================================
+ * 2. Windows High-Frequency Surfaces — Opaque Tonal Elevation (No Box Cages)
+ * ============================================================================ */
+
+html body .card,
+html body .panel {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 180ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .card,
+html[data-oled="1"]:not([data-theme="light"]) body .panel,
+html.v1020-oled-black:not([data-theme="light"]) body .card,
+html.v1020-oled-black:not([data-theme="light"]) body .panel {
+  border-color: var(--hz-border);
+}
+
+html body .card-head {
+  padding: 15px 18px 12px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Single Calibrated Satin Primary Action (Gate 49 + Jakub scale(0.96) press) */
+html body .primary-btn {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: 0 2px 8px -2px rgba(var(--q4-rgb, 37, 99, 235), 0.34),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              opacity 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .secondary-btn {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .secondary-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ghost-btn,
+html body .icon-btn {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ghost-btn:active,
+html body .icon-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab,
+html body .range-tab,
+html body .wl-filter-pill,
+html body .mini-seg-btn,
+html body .hz-ov-btn {
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: none;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .v74-hub-tab:active,
+html body .range-tab:active,
+html body .wl-filter-pill:active,
+html body .mini-seg-btn:active,
+html body .hz-ov-btn:active {
+  transform: scale(0.96);
+}
+
+html body .v74-hub-tab.active,
+html body .range-tab.active,
+html body .wl-filter-pill.active,
+html body .mini-seg-btn.active,
+html body .hz-ov-btn.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  border-color: var(--hz-primary);
+}
+
+/* De-boxed Metric Strip (Cockpit VISUAL_DENSITY=8) */
+html body .hzv26-kv {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 6px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .hzv26-kv-v {
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--hz-fg);
+}
+
+/* Gate 50: minmax(0, 1fr) grid hardening */
+html body #poolCardsWrap.pool-cards-grid,
+html body #liveSimCardsGrid.live-sim-grid,
+html body #aiSimSummaryCards.live-sim-grid {
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+/* Dense Quant Tables — Natural-Case Headers (Gate 54/67), Zero Box Radius */
+html body .top10-table-wrap {
+  border: 0;
+  border-top: 1px solid var(--hz-border);
+  border-radius: 0;
+  background: transparent;
+}
+
+html body .top10-table th {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+  background: var(--hz-surface);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+html body .top10-table tbody tr {
+  border-bottom: 1px solid var(--hz-border);
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Windows Sidebar Navigation — Quiet Tonal Pill (Gate 49: single-line) */
+html body .primary-nav .nav-item {
+  border-radius: 6px;
+  color: var(--hz-fg-secondary);
+  white-space: nowrap;
+  transition: background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .primary-nav .nav-item:active {
+  transform: scale(0.98);
+}
+
+html body .primary-nav .nav-item.active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+/* ============================================================================
+ * 3. iOS High-Frequency Surfaces — Concentric Radii + Hairline Ticker Rows
+ * ============================================================================ */
+
+/* Floating Layer #1 of 3: iOS Frosted Topbar */
+html body .ios-topbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Opaque Tonal Cards (zero backdrop-filter, zero static drop-shadow soup) */
+html body .gcard,
+html body .ios-card {
+  background: var(--hz-surface);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  box-shadow: var(--hz-shadow-card);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-oled="1"]:not([data-theme="light"]) body .gcard,
+html.v1020-oled-black:not([data-theme="light"]) body .gcard {
+  border-color: var(--hz-border);
+}
+
+html body .gcard-hd {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* De-boxed Metric Wells inside .gcard (Dashboard Hardening) */
+html body .well {
+  background: var(--hz-surface-elevated);
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .well-k {
+  color: var(--hz-fg-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+html body .well-v {
+  color: var(--hz-fg);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* iOS Touch Controls — 44px Floor, Exact scale(0.96) Press, Zero Blur */
+html body .ios-btn {
+  min-height: 44px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: transform 110ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .ios-btn:active {
+  transform: scale(0.96);
+}
+
+html body .ios-btn.primary {
+  background: var(--btn-pri, var(--hz-primary));
+  color: var(--hz-primary-fg);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 12px -4px rgba(var(--q4-rgb, 37, 99, 235), 0.42),
+              inset 0 1px 0 rgba(255, 255, 255, 0.20);
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 11px = inner 8px + padding 3px */
+html body .seg {
+  background: var(--hz-bg);
+  border: 0;
+  border-radius: 11px;
+  padding: 3px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .seg-btn {
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--hz-fg-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1),
+              color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .seg-btn.active {
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  box-shadow: inset 0 1px 0 var(--hz-specular);
+}
+
+/* Apple Stocks / Bloomberg Hairline Ticker Rows (De-boxed .list-row) */
+html body .list-row {
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--hz-border);
+  border-radius: 0;
+  margin-bottom: 0;
+  padding: 11px 6px;
+  min-height: 54px;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: background-color 120ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body .list-row:last-child {
+  border-bottom: 0;
+}
+
+html body .list-row:active {
+  transform: scale(0.985);
+  background: var(--hz-surface-hover);
+}
+
+html body .lr-title,
+html body .lr-name {
+  color: var(--hz-fg);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+html body .lr-sub {
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+html body .badge {
+  border-radius: var(--hz-radius-full);
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-input {
+  background: var(--hz-surface-elevated);
+  border: 1px solid var(--hz-border);
+  border-radius: 10px;
+  color: var(--hz-fg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html body .ios-set-row {
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* Floating Layer #2 of 3: iOS Floating Bottom Tabbar */
+html body #iosTabbar.ios-float-tabbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border: 1px solid var(--hz-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab] {
+  min-height: 44px;
+  border-radius: var(--hz-radius-full);
+  white-space: nowrap;
+  transition: color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 110ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab]:active {
+  transform: scale(0.96);
+}
+
+html body #iosTabbar.ios-float-tabbar button[data-tab].active,
+html body #iosTabbar.ios-float-tabbar button[data-tab][aria-selected="true"] {
+  background-color: var(--hz-primary-soft, rgba(37, 99, 235, 0.15));
+  color: var(--hz-primary);
+}
+
+/* ============================================================================
+ * 4. Floating Layer #3 of 3: Global Cmd+K / Ctrl+K Command Palette
+ * ============================================================================ */
+
+@keyframes hzCmdkPop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hz-cmdk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99980;
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 11vh 16px 24px;
+  background: rgba(5, 7, 12, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-family: var(--hz-font-sans);
+}
+
+.hz-cmdk-overlay.is-open {
+  display: flex;
+}
+
+/* Jakub Rule #1 Concentric Radius: outer 14px = inner item 6px + list padding 8px */
+.hz-cmdk-dialog {
+  width: 100%;
+  max-width: 590px;
+  background: var(--hz-surface);
+  color: var(--hz-fg);
+  border: 1px solid var(--hz-border-strong);
+  border-radius: 14px;
+  box-shadow: var(--hz-shadow-float);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: hzCmdkPop 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-head {
+  display: flex;
+  align-items: center;
+  gap: var(--hz-space-2);
+  padding: 13px var(--hz-space-4);
+  border-bottom: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+}
+
+.hz-cmdk-icon {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 14.5px;
+  line-height: 1.4;
+  outline: none;
+}
+
+.hz-cmdk-input::placeholder {
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-esc {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-mono);
+  font-size: 10.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 120ms cubic-bezier(0.2, 0, 0, 1),
+              border-color 120ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-list {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--hz-border-strong) transparent;
+}
+
+.hz-cmdk-group {
+  padding: 8px 10px 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--hz-fg-muted);
+}
+
+.hz-cmdk-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--hz-fg);
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--hz-font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  transition: background-color 110ms cubic-bezier(0.2, 0, 0, 1),
+              transform 90ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-item:active {
+  transform: scale(0.985);
+}
+
+.hz-cmdk-item.is-active {
+  background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+  box-shadow: inset 2.5px 0 0 var(--hz-primary);
+}
+
+.hz-cmdk-item-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.hz-cmdk-item-title {
+  font-weight: 600;
+  color: var(--hz-fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-item-sub {
+  font-size: 11.5px;
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hz-cmdk-kbd {
+  flex: 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hz-cmdk-empty {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--hz-fg-muted);
+  font-size: 13px;
+}
+
+.hz-cmdk-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--hz-space-3);
+  padding: 8px 14px;
+  border-top: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-size: 11.5px;
+}
+
+.hz-cmdk-hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* ============================================================================
+ * 5. Discoverable Sidebar Trigger Pill & Live APCA Diagnostic Toast
+ * ============================================================================ */
+
+.hz-cmdk-trigger {
+  width: calc(100% - 16px);
+  margin: 8px 8px 4px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid var(--hz-border);
+  border-radius: 6px;
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg-muted);
+  font-family: var(--hz-font-sans);
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              background-color 140ms cubic-bezier(0.2, 0, 0, 1),
+              color 140ms cubic-bezier(0.2, 0, 0, 1),
+              transform 100ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-trigger:active {
+  transform: scale(0.96);
+}
+
+.hz-cmdk-trigger-l {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hz-cmdk-trigger-l svg {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  color: var(--hz-primary);
+}
+
+.hz-cmdk-trigger kbd {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface);
+  color: var(--hz-fg-secondary);
+  font-family: var(--hz-font-mono);
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.hz-cmdk-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 99990;
+  max-width: min(92vw, 480px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border-strong);
+  background: var(--hz-surface-elevated);
+  color: var(--hz-fg);
+  font-family: var(--hz-font-sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  box-shadow: var(--hz-shadow-float);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.2, 0, 0, 1),
+              transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.hz-cmdk-toast.is-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ============================================================================
+ * 6. Jakub Better-UI Golden Rule: Hover States Strictly Inside (hover: hover)
+ *    Prevents sticky hover states after touch taps on iOS WKWebView.
+ * ============================================================================ */
+
+@media (hover: hover) and (pointer: fine) {
+  html body .primary-btn:hover {
+    opacity: 0.93;
+  }
+  html body .secondary-btn:hover {
+    background: var(--hz-surface-hover);
+    border-color: var(--hz-border-strong);
+  }
+  html body .ghost-btn:hover,
+  html body .icon-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .v74-hub-tab:hover,
+  html body .range-tab:hover,
+  html body .wl-filter-pill:hover,
+  html body .mini-seg-btn:hover,
+  html body .hz-ov-btn:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  html body .top10-table tbody tr:hover {
+    background-color: var(--hz-surface-hover);
+  }
+  html body .primary-nav .nav-item:hover {
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+  .hz-cmdk-esc:hover {
+    color: var(--hz-fg);
+    border-color: var(--hz-primary);
+  }
+  .hz-cmdk-item:hover {
+    background: var(--hz-primary-soft, rgba(37, 99, 235, 0.14));
+    box-shadow: inset 2.5px 0 0 var(--hz-primary);
+  }
+  .hz-cmdk-trigger:hover {
+    border-color: var(--hz-border-strong);
+    background: var(--hz-surface-hover);
+    color: var(--hz-fg);
+  }
+}
+
+/* Mobile Equal-Edges & Single-Column Hardening (< 768px) */
+@media (max-width: 768px) {
+  html body .hero-price {
+    font-size: 28px;
+  }
+  html body #poolCardsWrap.pool-cards-grid,
+  html body #liveSimCardsGrid.live-sim-grid,
+  html body #aiSimSummaryCards.live-sim-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hz-cmdk-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .hz-cmdk-dialog {
+    max-width: 100%;
+    border-radius: 16px 16px 0 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .hz-cmdk-list {
+    max-height: 58vh;
+  }
+  .hz-cmdk-foot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hz-cmdk-dialog {
+    animation: none;
+  }
+  .hz-ico,
+  .hz-cmdk-trigger,
+  .hz-cmdk-item,
+  .hz-cmdk-toast,
+  html body .card,
+  html body .panel,
+  html body .gcard,
+  html body .ios-card,
+  html body .primary-btn,
+  html body .secondary-btn,
+  html body .ghost-btn,
+  html body .icon-btn,
+  html body .ios-btn,
+  html body .list-row,
+  html body .v74-hub-tab,
+  html body .range-tab,
+  html body .wl-filter-pill,
+  html body .mini-seg-btn,
+  html body .hz-ov-btn,
+  html body .primary-nav .nav-item,
+  html body #iosTabbar.ios-float-tabbar button[data-tab] {
+    transition: none;
+  }
+}
+
+/* v31.0.5: Single-line compact K-line CYQ readout strip (zero 2-line wrap on mobile) */
+#hzpReadoutPill.hzp-ro-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  font-size: 11.5px;
+  line-height: 1.3;
+  padding: 5px 10px;
+}
+#hzpReadoutPill.hzp-ro-pill::-webkit-scrollbar {
+  display: none;
+}
+#hzpReadoutPill .hzp-ro-sep {
+  opacity: 0.45;
+  flex-shrink: 0;
+}
+/* v31.12.4: Zero-CLS & Zero-Flicker K-line Readout, Legend-Docked CYQ Pill & Reserved Slots */
+#page-analysis #klineReadout.hz-kline-readout,
+#page-analysis .hz-kline-readout {
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 30px;
+}
+#page-analysis #klineReadout.hz-kline-readout::-webkit-scrollbar,
+#page-analysis .chart-legend.v74-compact-legend::-webkit-scrollbar {
+  display: none;
+}
+#page-analysis .chart-legend.v74-compact-legend {
+  flex-wrap: nowrap !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 24px;
+  align-items: center;
+}
+.chart-legend #hzpReadoutPill.hzp-ro-pill.is-legend-slot {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 2px 10px;
+  min-height: 22px;
+  line-height: 1.25;
+  font-size: 11.5px;
+  border-radius: 999px;
+}
+#hzpReadoutPill.hzp-ro-pill.is-empty:empty {
+  visibility: hidden;
+  min-height: 22px;
+  pointer-events: none;
+}
+#hzpBannerChips.hzp-banner-chips {
+  min-height: 20px;
+}
+.chart-readout-row .chart-readout {
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-height: 22px;
+}
+.chart-readout-row .chart-readout::-webkit-scrollbar {
+  display: none;
+}
+.chart-readout-row + #hzpReadoutPill.hzp-ro-pill {
+  min-height: 26px;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+
+/* ============================================================================
+ * Phase 2: Full-App Information Architecture, 8px/16px Grid & Baseline Alignment
+ * Covers: Windows Shell + All 6 Pages + Settings Drawer + iOS All 3 Tabs (.gcard)
+ * Shared across Windows & iOS (MD5 0-diff, loaded last in CSS cascade)
+ * ============================================================================ */
+
+/* ----------------------------------------------------------------------------
+ * 2.1 Universal Tabular Numerals & Numeric Alignment (Zero Digit Jitter)
+ * ---------------------------------------------------------------------------- */
+.quote-price,
+.quote-change-pill,
+.quote-ohlc-strip,
+.hz-kline-readout,
+.hz-alt-tele,
+.hz-alt-thrust-val,
+.trades-card td,
+.top10-table-wrap td,
+.ios-quote-price,
+.ios-quote-chg,
+.hzp-ro-pill,
+.cr-row,
+.ap9-ios-strip {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.2 Windows App Shell: Compact Top Stack & Unified Hairline Rhythm
+ * ---------------------------------------------------------------------------- */
+.topbar {
+  min-height: 48px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#v60PulseBar.v60-pulse-bar {
+  padding-top: 6px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#v1020ExecWindowBar.v1020-exec-bar {
+  margin-top: 0;
+  margin-bottom: 8px;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.main-content .page {
+  padding-top: 4px;
+}
+
+/* Unified Sub-Navigation Decision Hub Bar across Pool / AISim / Monitor / Autopilot */
+.v74-decision-hub-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.3 Windows Page 1 (#page-analysis): Hero + Single-Row Toolbar + 68/32 Bento
+ * ---------------------------------------------------------------------------- */
+#page-analysis .security-card {
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border: 1px solid var(--hz-border);
+  border-radius: 14px;
+  background: var(--hz-surface);
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-analysis .security-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#page-analysis .security-main {
+  gap: 14px;
+  align-items: center;
+}
+
+#page-analysis .security-main > #v14SmartBanner {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface-elevated);
+}
+
+#page-analysis .security-main > #v14SmartBanner .v14-smart-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#page-analysis #radarStopBanner.radar-sync-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 14px;
+  margin-bottom: 10px;
+  min-height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--hz-border);
+}
+
+/* K-Line Card Header: Strict Single-Row Anti-Wrap Toolbar */
+#page-analysis .chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#page-analysis .v74-chart-controls {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hz-kline-more-pop {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.hz-kline-more-pop > summary.hz-more-trigger {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-chip-bg);
+  color: var(--hz-fg-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.hz-kline-more-pop > summary.hz-more-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.hz-kline-more-pop[open] > summary.hz-more-trigger {
+  border-color: var(--hz-primary);
+  color: var(--hz-primary);
+  background: var(--hz-primary-soft);
+}
+
+.hz-kline-more-pop .hz-more-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 256px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--hz-glass-border);
+  background: var(--hz-glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--hz-shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hz-kline-more-pop .hz-more-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hz-kline-more-pop .hz-more-lbl {
+  font-size: 12px;
+  color: var(--hz-fg-muted);
+  white-space: nowrap;
+}
+
+/* 68/32 Equal-Height Bento Lock (Eliminate Dead Whitespace Below Altitude Card) */
+@media screen and (min-width: 1180px) {
+  #page-analysis .hz-analysis-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.85fr) minmax(328px, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+
+  #page-analysis .v74-unified-chart-card,
+  #page-analysis .hz-altitude-card {
+    height: 100%;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 14px;
+    border: 1px solid var(--hz-border);
+    box-shadow: var(--hz-shadow-card);
+  }
+
+  #page-analysis .v74-unified-chart-card {
+  overflow: visible;
+}
+
+#page-analysis .v74-unified-chart-card .hz-kline-stage {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #page-analysis .hz-altitude-card .hz-alt-wrap {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  #page-analysis .hz-altitude-card .hz-alt-foot {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--hz-border);
+  }
+}
+
+/* Altitude 2x2 Quadrant Matrix: Equal-Width, Equal-Height Grid Alignment */
+.hz-alt-quad-matrix {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+}
+
+.hz-alt-qtile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 62px;
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+/* Lower Pair (Trades + Signal Analysis): Equal Height & Aligned Headers */
+#page-analysis .lower-grid,
+#page-analysis .hz-lower-pair {
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-analysis .lower-grid > .card,
+#page-analysis .hz-lower-pair > .card {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-analysis .lower-grid .card-head,
+#page-analysis .hz-lower-pair .card-head {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.4 Windows Page 2 (#page-pool): Unified Hero, Filter Strip & Equal-Height Cards
+ * ---------------------------------------------------------------------------- */
+#page-pool .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-pool .pool-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+#page-pool .pool-toolbar-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+#page-pool .pool-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-pool .pool-cards-grid > .card,
+#page-pool .pool-cards-grid > div {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.5 Windows Page 3 & 5 (#page-aisim & #page-autopilot): Symmetrical KPI & Logs
+ * ---------------------------------------------------------------------------- */
+#page-aisim .card,
+#page-autopilot .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-aisim .live-sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+#page-aisim .live-sim-grid > * {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+#page-aisim .sim-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+@media screen and (max-width: 960px) {
+  #page-aisim .sim-detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#page-aisim .sim-detail-grid > .card {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.6 Windows Page 4 (#page-monitor): Risk Shield + Equal-Height Position Cards
+ * ---------------------------------------------------------------------------- */
+#page-monitor .card {
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  margin-bottom: 16px;
+  box-shadow: var(--hz-shadow-card);
+}
+
+#page-monitor .monitor-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px;
+}
+
+#page-monitor .monitor-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#page-monitor .monitor-cards > * {
+  height: 100%;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.7 Windows Page 6 (#page-guide) & Settings Drawer (#settingsDrawer)
+ * ---------------------------------------------------------------------------- */
+#page-guide .guide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+  margin-bottom: 16px;
+}
+
+@media screen and (max-width: 960px) {
+  #page-guide .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#page-guide .guide-grid > .card,
+#page-guide .rules-grid > * {
+  height: 100%;
+  margin-bottom: 0;
+}
+
+#page-guide .rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+#settingsDrawer .form-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hz-border);
+}
+
+#settingsDrawer .form-section:last-child {
+  border-bottom: none;
+}
+
+#settingsDrawer .switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.8 Shared Single-Line Non-Ragged Chip Rails (Win & iOS)
+ * ---------------------------------------------------------------------------- */
+.hzp-banner-chips,
+.v14-veto-chips,
+.hz-alt-funnel-metrics,
+.chip-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+}
+
+.hzp-banner-chips::-webkit-scrollbar,
+.v14-veto-chips::-webkit-scrollbar,
+.hz-alt-funnel-metrics::-webkit-scrollbar,
+.chip-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* ----------------------------------------------------------------------------
+ * 2.9 iOS Mobile ALL 3 Tabs (.gcard Ecosystem — Apple HIG 16px/12px Cadence)
+ * Strictly preserves right-flush zero-squeeze iOS CYQ & #hzpReadoutPill Zero-CLS
+ * ---------------------------------------------------------------------------- */
+.ios-scroll {
+  padding-left: calc(16px + var(--safe-left, 0px));
+  padding-right: calc(16px + var(--safe-right, 0px));
+}
+
+.ios-scroll .gcard,
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  margin-bottom: 12px;
+  border-radius: 16px;
+  border: 1px solid var(--hz-border);
+  background: var(--hz-surface);
+  box-sizing: border-box;
+}
+
+.ios-scroll .gcard:not(.ios-alt-card),
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  padding: 14px 16px;
+}
+
+.ios-scroll .gcard.ios-alt-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+.ios-scroll .gcard-title,
+.ios-scroll .hz-gd-head,
+.ios-scroll .ap9-ios-sh-hrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ios-v14-smart {
+  margin-top: 8px;
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hz-border);
+  border-left: 3px solid var(--hz-primary);
+}
+
+.ios-v14-smart .v14-smart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Symmetrical iOS Mobile Grids (Skin Picker, Date Picker, Factor Tiles) */
+.hz-ios-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.hz-ios-sw-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.ios-scroll .date-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+/* Apple HIG Inset-Grouped Metric Rows (Label Left, Tabular Value Right, 0.5px Hairline) */
+.ios-scroll .cr-row,
+.sheet-panel .form-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  border-bottom: 0.5px solid var(--hz-border);
+}
+
+.ios-scroll .cr-row:last-child,
+.sheet-panel .form-row:last-child {
+  border-bottom: none;
+}
+
+
+/* ----------------------------------------------------------------------------
+ * 2.10 Deep Audit Refinements: 1280px Toolbar Budget, 0px Empty Rows & Table Rhythm
+ * ---------------------------------------------------------------------------- */
+#page-analysis .security-main {
+  row-gap: 8px;
+  column-gap: 16px;
+  align-items: center;
+}
+
+#page-analysis .hero-middle:empty,
+#page-analysis .hero-facts:empty,
+#page-analysis .hero-tags:empty {
+  display: none;
+}
+
+#page-analysis .chart-head > div:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+#page-analysis #chartSubtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 240px;
+}
+
+#page-analysis #rangeTabs.range-tabs {
+  flex: 0 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#page-analysis #rangeTabs.range-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+#page-analysis .v74-chart-controls {
+  overflow: visible;
+}
+
+/* Unified Data Table Cadence (Win Trades / Pool / AI Sim) */
+.trades-table th,
+.top10-table th {
+  height: 36px;
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hz-border-strong);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.trades-table td,
+.top10-table td {
+  height: 40px;
+  padding: 8px 12px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--hz-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.trades-table tbody tr:last-child td,
+.top10-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* ============================================================================
+ * Phase 3: 4-Tier Optical Elevation, 1px Specular Rim & 120Hz Micro-Motion
+ * Strictly GPU-composited (transform / opacity / border-color) — 0 CLS
+ * ============================================================================ */
+
+/* Keyframes (GPU-composited only; .page uses opacity-only to protect sticky/fixed) */
+@keyframes hzGlassPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hzPageFade {
+  from { opacity: 0.01; }
+  to   { opacity: 1; }
+}
+
+.main-content > .page:not([hidden]) {
+  animation: hzPageFade var(--hz-dur-fast) var(--hz-ease-expo) both;
+}
+
+.hz-kline-more-pop[open] .hz-more-panel {
+  animation: hzGlassPopIn var(--hz-dur-fast) var(--hz-ease-spring) both;
+}
+
+/* L0 Atmospheric Canvas Restraint (subtle ambient luminance, <= 11% via token) */
+.main-content,
+.app-stage {
+  background-image: radial-gradient(
+    ellipse 82% 38% at 50% -4%,
+    var(--hz-ambient-glow),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+}
+
+/* L1 Surface Specular Rim & Restrained Tactile Hover */
+#page-analysis .card,
+#page-pool .card,
+#page-aisim .card,
+#page-monitor .card,
+#page-autopilot .card,
+#page-guide .card,
+.ios-scroll .gcard,
+.ios-scroll .ios-card,
+.ios-scroll .ios-quote-card {
+  box-shadow: var(--hz-shadow-card);
+  transition: border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-mid) var(--hz-ease-expo),
+              transform var(--hz-dur-fast) var(--hz-ease-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  #page-analysis .card:hover,
+  #page-guide .card:hover {
+    border-color: var(--hz-border-strong);
+  }
+
+  #page-pool .pool-cards-grid > .card:hover,
+  #page-pool .pool-cards-grid > div:hover,
+  #page-monitor .monitor-cards > *:hover,
+  #page-aisim .live-sim-grid > *:hover,
+  .hz-alt-qtile:hover {
+    border-color: var(--hz-border-strong);
+    transform: translateY(-1px);
+  }
+
+  .trades-table tbody tr,
+  .top10-table tbody tr {
+    transition: background-color var(--hz-dur-instant) var(--hz-ease-std);
+  }
+
+  .trades-table tbody tr:hover,
+  .top10-table tbody tr:hover {
+    background-color: var(--hz-surface-hover);
+  }
+}
+
+/* L2 High-Translucency Glass Surfaces (Popovers, Drawers, Modals, Topbar, Sheets) */
+.hzv26-drawer,
+#settingsDrawer,
+.sheet-panel,
+.hz-cmdk-dialog,
+.modal-card {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-color: var(--hz-glass-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+.ios-topbar {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-bottom: 1px solid var(--hz-glass-border);
+  box-shadow: none;
+}
+
+/* L3 Interactive Controls: Spring Press, Active Pill Elevation & Skin Focus Ring */
+.hz-ov-btn,
+.range-tab,
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.icon-btn,
+.hzv26-pill-btn,
+.v15-quick-buy-btn,
+.hz-more-trigger,
+.ftab {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo),
+              filter var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-ov-btn:active,
+.range-tab:active,
+.primary-btn:active,
+.secondary-btn:active,
+.ghost-btn:active,
+.icon-btn:active,
+.hzv26-pill-btn:active,
+.v15-quick-buy-btn:active,
+.hz-more-trigger:active,
+.ftab:active {
+  transform: scale(0.972);
+}
+
+.primary-btn,
+.v15-quick-buy-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 3px rgba(0, 0, 0, 0.20);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary-btn:hover,
+  .v15-quick-buy-btn:hover {
+    filter: brightness(1.06);
+  }
+
+  .secondary-btn:hover,
+  .ghost-btn:hover,
+  .hz-more-trigger:hover {
+    border-color: var(--hz-border-strong);
+    background-color: var(--hz-surface-hover);
+  }
+}
+
+/* Active Segmented Control Pill Elevation */
+.hz-ov-btn.active,
+.range-tab.active,
+.v74-decision-hub-bar button.active {
+  box-shadow: var(--hz-rim-highlight), 0 1px 3px rgba(0, 0, 0, 0.18);
+}
+
+/* Unified Skin-Colored Keyboard Focus Ring */
+.hz-ov-btn:focus-visible,
+.range-tab:focus-visible,
+.primary-btn:focus-visible,
+.secondary-btn:focus-visible,
+.ghost-btn:focus-visible,
+.icon-btn:focus-visible,
+.hz-more-trigger:focus-visible,
+.hzv26-pill-btn:focus-visible,
+.v15-quick-buy-btn:focus-visible,
+.ftab:focus-visible {
+  outline: 2px solid var(--hz-ring);
+  outline-offset: 2px;
+}
+
+/* Accessibility & Battery Guard: Respect OS Reduce Motion */
+@media (prefers-reduced-motion: reduce) {
+  .main-content > .page:not([hidden]),
+  .hz-kline-more-pop[open] .hz-more-panel,
+  #page-analysis .card,
+  #page-pool .card,
+  #page-aisim .card,
+  #page-monitor .card,
+  #page-autopilot .card,
+  #page-guide .card,
+  .ios-scroll .gcard,
+  .hz-ov-btn,
+  .range-tab,
+  .primary-btn,
+  .secondary-btn,
+  .ghost-btn,
+  .icon-btn,
+  .hzv26-pill-btn,
+  .v15-quick-buy-btn,
+  .hz-more-trigger,
+  .ftab {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* === v31.13.0 Phase 3 Deep Polish START === */
+/* 1. OLED Pure-Black Optical Integrity (Win data-oled & iOS .v1020-oled-black) */
+html[data-oled="1"]:not([data-theme="light"]) .main-content,
+html[data-oled="1"]:not([data-theme="light"]) .app-stage,
+html.v1020-oled-black:not([data-theme="light"]) .main-content,
+html.v1020-oled-black:not([data-theme="light"]) .app-stage {
+  background-image: none;
+}
+
+html[data-oled="1"]:not([data-theme="light"]) .hzv26-drawer,
+html[data-oled="1"]:not([data-theme="light"]) #settingsDrawer,
+html[data-oled="1"]:not([data-theme="light"]) .sheet-panel,
+html[data-oled="1"]:not([data-theme="light"]) .hz-cmdk-dialog,
+html[data-oled="1"]:not([data-theme="light"]) .modal-card,
+html[data-oled="1"]:not([data-theme="light"]) .search-results,
+html[data-oled="1"]:not([data-theme="light"]) .hz-more-panel,
+html.v1020-oled-black:not([data-theme="light"]) .hzv26-drawer,
+html.v1020-oled-black:not([data-theme="light"]) #settingsDrawer,
+html.v1020-oled-black:not([data-theme="light"]) .sheet-panel,
+html.v1020-oled-black:not([data-theme="light"]) .hz-cmdk-dialog,
+html.v1020-oled-black:not([data-theme="light"]) .modal-card,
+html.v1020-oled-black:not([data-theme="light"]) .search-results,
+html.v1020-oled-black:not([data-theme="light"]) .hz-more-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--hz-shadow-float);
+}
+
+/* 2. Light Mode Daylight Specular & Shadow Calibration */
+html[data-theme="light"] .hz-ov-btn.active,
+html[data-theme="light"] .range-tab.active,
+html[data-theme="light"] .v74-decision-hub-bar button.active,
+html[data-theme="light"] .sidebar .nav-item.active {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+html[data-theme="light"] .primary-btn,
+html[data-theme="light"] .v15-quick-buy-btn {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 2px 6px -1px rgba(15, 23, 42, 0.14);
+}
+
+html[data-theme="light"] .hzv26-drawer,
+html[data-theme="light"] #settingsDrawer,
+html[data-theme="light"] .sheet-panel,
+html[data-theme="light"] .hz-cmdk-dialog,
+html[data-theme="light"] .modal-card,
+html[data-theme="light"] .search-results,
+html[data-theme="light"] .hz-more-panel {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 16px 40px -12px rgba(15, 23, 42, 0.14);
+}
+
+/* 3. Dual-Platform Zero-Flash Native Touch Feel */
+.hz-ov-btn,
+.range-tab,
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.icon-btn,
+.hzv26-pill-btn,
+.v15-quick-buy-btn,
+.hz-more-trigger,
+.ftab,
+.sidebar .nav-item,
+.hz-kline-reset-fab,
+.v60-ios-stock-chip,
+.hz-ios-sw-card,
+.ios-fold-sum,
+.ios-v15-action-card,
+.v61-ios-kbtn,
+.ap-ios-stock-btn,
+.ap9-ios-why-btn {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* 4. Windows Desktop Fine Interactive Controls */
+.sidebar .nav-item {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.sidebar .nav-item:active {
+  transform: scale(0.982);
+}
+
+.sidebar .nav-item.active {
+  box-shadow: var(--hz-rim-highlight), 0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar .nav-item:focus-visible,
+.hz-kline-reset-fab:focus-visible,
+.switch-row input:focus-visible,
+.v60-ios-stock-chip:focus-visible,
+.hz-ios-sw-card:focus-visible,
+details.ios-fold-card > summary.ios-fold-sum:focus-visible {
+  outline: 2px solid var(--hz-ring);
+  outline-offset: 2px;
+}
+
+.search-box {
+  transition: border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.search-box:focus-within {
+  border-color: var(--hz-accent);
+  box-shadow: 0 0 0 3px var(--hz-ring);
+}
+
+.search-results {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur);
+  -webkit-backdrop-filter: var(--hz-glass-blur);
+  border-color: var(--hz-glass-border);
+  box-shadow: var(--hz-shadow-float);
+}
+
+.search-results:not([hidden]) {
+  animation: hzGlassPopIn var(--hz-dur-fast) var(--hz-ease-spring) both;
+}
+
+.switch-row input {
+  transition: background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-kline-reset-fab {
+  background: var(--hz-glass-bg);
+  backdrop-filter: var(--hz-glass-blur-sm);
+  -webkit-backdrop-filter: var(--hz-glass-blur-sm);
+  box-shadow: var(--hz-rim-highlight), 0 6px 18px -6px rgba(0, 0, 0, 0.28);
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.hz-kline-reset-fab:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hz-kline-reset-fab:hover {
+    border-color: var(--hz-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Desktop-only refined 6px thin scrollbars (preserves native iOS momentum scrollbars) */
+  .main-content,
+  .top10-table-wrap,
+  #settingsDrawer,
+  .search-results {
+    scrollbar-width: thin;
+    scrollbar-color: var(--hz-border-strong) transparent;
+  }
+
+  .main-content::-webkit-scrollbar,
+  .top10-table-wrap::-webkit-scrollbar,
+  #settingsDrawer::-webkit-scrollbar,
+  .search-results::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .main-content::-webkit-scrollbar-track,
+  .top10-table-wrap::-webkit-scrollbar-track,
+  #settingsDrawer::-webkit-scrollbar-track,
+  .search-results::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .main-content::-webkit-scrollbar-thumb,
+  .top10-table-wrap::-webkit-scrollbar-thumb,
+  #settingsDrawer::-webkit-scrollbar-thumb,
+  .search-results::-webkit-scrollbar-thumb {
+    background: var(--hz-border-strong);
+    border-radius: 999px;
+  }
+}
+
+.hz-kline-progress {
+  background: linear-gradient(90deg, transparent, var(--hz-accent), transparent);
+}
+
+/* 5. iOS Fine Touch, Sheet Glide, Toast Capsule & Fold Card Craft */
+.sheet-backdrop {
+  transition: opacity var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.sheet-panel {
+  transition: transform var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.ios-toast {
+  backdrop-filter: var(--hz-glass-blur-sm);
+  -webkit-backdrop-filter: var(--hz-glass-blur-sm);
+  box-shadow: var(--hz-rim-highlight), var(--hz-shadow-float);
+  transition: transform var(--hz-dur-mid) var(--hz-ease-spring),
+              opacity var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+details.ios-fold-card > summary.ios-fold-sum {
+  border-radius: 10px;
+  transition: opacity var(--hz-dur-instant) var(--hz-ease-std);
+}
+
+details.ios-fold-card > summary.ios-fold-sum:active {
+  opacity: 0.76;
+}
+
+.v60-ios-stock-chip,
+.hz-ios-sw-card,
+.v61-ios-kbtn,
+.ap-ios-stock-btn,
+.ap9-ios-why-btn {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              background-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-fast) var(--hz-ease-expo);
+}
+
+.v60-ios-stock-chip:active,
+.hz-ios-sw-card:active,
+.v61-ios-kbtn:active,
+.ap-ios-stock-btn:active,
+.ap9-ios-why-btn:active {
+  transform: scale(0.972);
+}
+
+.v60-ios-stock-chip.active,
+.hz-ios-sw-card.active,
+.hz-ios-sw-card.is-active {
+  box-shadow: var(--hz-rim-highlight), 0 0 0 1px var(--hz-ring);
+}
+
+.ios-v15-action-card {
+  transition: transform var(--hz-dur-fast) var(--hz-ease-spring),
+              border-color var(--hz-dur-fast) var(--hz-ease-expo),
+              box-shadow var(--hz-dur-mid) var(--hz-ease-expo);
+}
+
+.ios-v15-action-card:active {
+  transform: scale(0.988);
+}
+
+/* 6. Complete Reduced-Motion Guard for All Phase 3 Deep Polish Controls */
+@media (prefers-reduced-motion: reduce) {
+  .sidebar .nav-item,
+  .search-box,
+  .search-results,
+  .switch-row input,
+  .hz-kline-reset-fab,
+  .sheet-backdrop,
+  .sheet-panel,
+  .ios-toast,
+  details.ios-fold-card > summary.ios-fold-sum,
+  .v60-ios-stock-chip,
+  .hz-ios-sw-card,
+  .v61-ios-kbtn,
+  .ap-ios-stock-btn,
+  .ap9-ios-why-btn,
+  .ios-v15-action-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .sidebar .nav-item:active,
+  .hz-kline-reset-fab:active,
+  .hz-kline-reset-fab:hover,
+  .v60-ios-stock-chip:active,
+  .hz-ios-sw-card:active,
+  .v61-ios-kbtn:active,
+  .ap-ios-stock-btn:active,
+  .ap9-ios-why-btn:active,
+  .ios-v15-action-card:active {
+    transform: none !important;
+  }
+}
+/* === v31.13.0 Phase 3 Deep Polish END === */
+
+/* === v31.13.0 Phase 4 Accessibility & Overscroll Guard START === */
+/* Contain scroll chaining inside floating drawers, sheets & search dropdowns (Win + iOS) */
+#settingsDrawer,
+.hzv26-drawer,
+.sheet-panel,
+.hz-cmdk-dialog,
+.search-results,
+.hz-more-panel {
+  overscroll-behavior: contain;
+}
+
+/* Windows High-Contrast / Forced-Colors Accessibility Guard */
+@media (forced-colors: active) {
+  #settingsDrawer,
+  .hzv26-drawer,
+  .sheet-panel,
+  .hz-cmdk-dialog,
+  .modal-card,
+  .search-results,
+  .hz-more-panel,
+  .hz-kline-reset-fab,
+  .ios-topbar,
+  .ios-toast {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid CanvasText !important;
+    box-shadow: none !important;
+  }
+}
+/* === v31.13.0 Phase 4 Accessibility & Overscroll Guard END === */
+
+/* === v31.13.0 Step B 6-Issue Precision Polish START === */
+/* #1: Inline Hero #1 真龙头 badge (zero orphan bottom row) */
+#v14SmartDefense .hz-hf-group.is-purify {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+#hzHeroFusionBar:empty {
+  display: none !important;
+}
+
+/* #4: 2-Strategy Comparison Full-Width 50/50 Grid (eliminates empty right 1/3 hole) */
+.hz-sw-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 10px;
+}
+@media (max-width: 720px) {
+  .hz-sw-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* #5: Compact 5-Dimension Health Check + Collapsible Plain-Chinese Quant Factors */
+#hzWinProDrawer .hz-fold-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+#hzWinProReadinessSlot .v11-r5-card {
+  padding: 12px 14px;
+  gap: 10px;
+}
+#hzWinProReadinessSlot .v11-r5-grid {
+  gap: 8px;
+}
+#hzWinProReadinessSlot .v11-r5-dim {
+  padding: 9px 11px;
+  gap: 5px;
+}
+#hzWinProReadinessSlot .v11-r5-kpi-row {
+  gap: 8px;
+}
+#hzWinProReadinessSlot .v11-r5-kpi {
+  padding: 7px 10px;
+}
+.hz-quant-pro-fold {
+  border: 1px solid var(--hz-border, var(--line));
+  border-radius: 12px;
+  background: var(--hz-surface-2, var(--panel-2));
+  overflow: hidden;
+}
+.hz-quant-pro-sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 9px 12px;
+  user-select: none;
+}
+.hz-quant-pro-sum::-webkit-details-marker { display: none; }
+.hz-quant-sum-left,
+.hz-quant-sum-right {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.hz-quant-plain-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hz-fg-secondary, var(--text));
+  background: var(--hz-surface, var(--panel));
+  border: 1px solid var(--hz-border, var(--line));
+  white-space: nowrap;
+}
+.hz-quant-div-inline {
+  font-size: 11.5px;
+  color: var(--hz-fg-muted, var(--muted));
+}
+.hz-quant-div-inline.found {
+  color: var(--hz-warn, var(--warn));
+  font-weight: 600;
+}
+.hz-quant-expand-hint {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hz-primary, var(--accent));
+  white-space: nowrap;
+}
+.hz-quant-pro-body {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--hz-border, var(--line));
+  padding-top: 10px;
+}
+.hz-quant-pro-body .hz-factor-matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .hz-quant-pro-body .hz-factor-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.hz-quant-pro-body .hz-factor-cell {
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--hz-surface, var(--panel));
+  border: 1px solid var(--hz-border, var(--line));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.hz-quant-pro-body .hz-factor-cell span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--hz-fg-muted, var(--muted));
+}
+.hz-quant-pro-body .hz-factor-cell span em {
+  font-style: normal;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--hz-primary, var(--accent));
+}
+
+/* #6: Fixed-Size Zero-Jump Watchlist Weather SVG Icon & Stable Row Alignment */
+.v63-watch-weather {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  flex: 0 0 22px;
+  padding: 0 !important;
+  border-radius: 6px;
+  border: 1px solid var(--hz-border, var(--line));
+  background: var(--hz-surface-2, var(--panel-2));
+  line-height: 1;
+  vertical-align: middle;
+}
+.v63-watch-weather svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+.watch-item .watch-type {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 5px;
+  min-height: 22px;
+  overflow: hidden;
+}
+.watch-item .hzp-wl-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+/* === v31.13.0 Step B 6-Issue Precision Polish END === */

@@ -1,0 +1,9 @@
+{
+  "version": "31.12.0",
+  "short": "v31.12",
+  "build": 3212,
+  "asset_rev": "31.12.0",
+  "sync_schema": 2700,
+  "min_peer_schema": 2500,
+  "cache_epoch": "27.0.0-r12"
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html data-v114="1" lang="zh-CN" data-color="cn" data-mood="up">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' haozi:; script-src 'self' 'unsafe-inline' haozi:; style-src 'self' 'unsafe-inline' haozi:; img-src 'self' data: blob: haozi:; connect-src 'self' haozi: http: https:; font-src 'self' data: haozi:; object-src 'none'; base-uri 'self'; ">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>浩子搞钱助手</title>
+  <link rel="icon" type="image/png" href="/icon-dark.png">
+  <script>
+    (function(){try{var d=document.documentElement,ls=window.localStorage;
+    var lm={swiss_bauhaus:'nothing_mono',champagne_horology:'carbon_telemetry',jade_porcelain:'neon_biosphere',obsidian_glass:'carbon_telemetry',titanium_synth:'nordic_frost'};var sc=ls.getItem('hz_v91_scheme')||'cyber_monolith';if(lm[sc]){sc=lm[sc];ls.setItem('hz_v91_scheme',sc);}var th=ls.getItem('hz_theme')||'auto';
+    d.dataset.v91Scheme=sc;var hc=ls.getItem("hz_color");if(hc==="intl"||hc==="cn")d.dataset.color=hc;
+    var isL=(th==='light')||(th!=='dark'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches);
+    d.dataset.theme=isL?'light':'dark';
+    if(ls.getItem('haozi_v1020_oled_black')==='1'&&!isL) d.classList.add('v1020-oled-black');
+    ls.removeItem('haozi_v1020_font_scale');}catch(_){}})();
+  </script>
+  <link rel="stylesheet" href="/ios_glass.css?v=31.12.0">
+  <link rel="stylesheet" href="/ios_theme_v114.css?v=31.12.0">
+  <link rel="stylesheet" href="/haozi_purify_enhance.css?v=31.12.0">
+  <link rel="stylesheet" href="/haozi_v26_ui.css?v=31.12.0">
+  <link rel="stylesheet" href="/tokens_v28.css?v=31.12.0">
+  <link rel="stylesheet" href="/components_v28.css?v=31.12.0">
+</head>
+<body ontouchstart="">
+  <div class="app-root" id="appRoot">
+    <div class="app-stage" id="appStage">
+      <header class="ios-topbar" id="iosTopbar"></header>
+      <main class="ios-scroll" id="iosScroll"></main>
+    </div>
+
+    <nav class="ios-float-tabbar v90-3tab" id="iosTabbar" aria-label="主导航">
+      <div class="tab-indicator" id="tabIndicator" aria-hidden="true" style="transform:translateX(100%)"></div>
+      <button type="button" class="ftab" data-tab="pool" data-idx="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+        <span>今日</span>
+      </button>
+      <button type="button" class="ftab active" data-tab="quote" data-idx="1" aria-current="page">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+        <span>行情</span>
+      </button>
+      <button type="button" class="ftab" data-tab="monitor" data-idx="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span>持仓</span>
+      </button>
+    </nav>
+
+    <div class="sheet-backdrop" id="sheetBackdrop" aria-hidden="true" inert>
+      <div class="sheet-panel" id="sheetPanel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1"></div>
+    </div>
+
+    <div class="ios-toast" id="iosToast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="/version_ssot.js?v=31.12.0"></script>
+  <script src="/ios_bridge.js?v=31.12.0"></script>
+  <script src="/vendor/echarts.min.js?v=5.6.0"></script>
+  <script src="/chroma.min.js?v=3.1.2"></script>
+  <script src="/icons_v29.js?v=31.12.0"></script>
+  <script src="/theme_chroma_v28.js?v=31.12.0"></script>
+  <script src="/haozi_purify_enhance.js?v=31.12.0"></script>
+  <script src="/haozi_v26_ui.js?v=31.12.0"></script>
+  <script src="/ios_quant.js?v=31.12.0"></script>
+  <script src="/ios_diag_ring.js?v=31.12.0"></script>
+  <script src="/ios_portfolio_kit.js?v=31.12.0"></script>
+  <script src="/ios_sync_kit.js?v=31.12.0"></script>
+  <script src="/ios_quote_hub.js?v=31.12.0"></script>
+  <script src="/ios_alphapurify.js?v=31.12.0"></script>
+  <script src="/ios_astock_intel.js?v=31.12.0"></script>
+  <script src="/ios_v26_decision.js?v=31.12.0"></script>
+  <script src="/ios_engine.js?v=31.12.0"></script>
+  <script src="/ios_modules.js?v=31.12.0"></script>
+  <script src="/ios_app.js?v=31.12.0"></script>
+  <script src="/ios_v15_ui.js?v=31.12.0"></script>
+  <script src="/ios_lan_autosync.js?v=31.12.0"></script>
+</body>
+</html>

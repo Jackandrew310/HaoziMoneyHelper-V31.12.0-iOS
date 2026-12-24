@@ -1,0 +1,74 @@
+
+/* Phase 0 / v31.12.0: iOS Organically Fused Compact Single-Row Veto Strip */
+.ios-veto-diag {
+  margin-top: 4px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 5px;
+  line-height: 1.25;
+}
+.ios-veto-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.ios-veto-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  background: color-mix(in oklab, var(--amber, #d97706) 14%, transparent);
+  color: var(--amber, #d97706);
+  border: 1px solid color-mix(in oklab, var(--amber, #d97706) 32%, transparent);
+}
+.ios-veto-txt {
+  color: var(--muted, rgba(226, 232, 240, 0.78));
+  font-weight: 500;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ios-veto-sep {
+  color: rgba(148, 163, 184, 0.35);
+  font-size: 10.5px;
+}
+.ios-veto-chips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+}
+.ios-veto-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  border: 1px solid transparent;
+}
+.ios-veto-chip.ok {
+  background: color-mix(in oklab, var(--green, #16a34a) 12%, transparent);
+  color: var(--green, #16a34a);
+  border-color: color-mix(in oklab, var(--green, #16a34a) 28%, transparent);
+}
+.ios-veto-chip.fail {
+  background: color-mix(in oklab, var(--red, #dc2626) 12%, transparent);
+  color: var(--red, #dc2626);
+  border-color: color-mix(in oklab, var(--red, #dc2626) 30%, transparent);
+}
