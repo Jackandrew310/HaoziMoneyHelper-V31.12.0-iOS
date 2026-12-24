@@ -826,9 +826,6 @@ private struct HaoziNativeControlSheet: View {
             accentPrimary: Color(red: 0.0 / 255.0, green: 229.0 / 255.0, blue: 255.0 / 255.0),
             accentSecondary: Color(red: 168.0 / 255.0, green: 85.0 / 255.0, blue: 247.0 / 255.0)
         ),
-            accentPrimary: Color(red: 0.0 / 255.0, green: 245.0 / 255.0, blue: 160.0 / 255.0),
-            accentSecondary: Color(red: 0.0 / 255.0, green: 217.0 / 255.0, blue: 245.0 / 255.0)
-        ),
         HaoziSkinOption(
             id: "midnight_indigo",
             name: "暗黑梦幻",
@@ -842,9 +839,6 @@ private struct HaoziNativeControlSheet: View {
             baseColor: Color(red: 11.0 / 255.0, green: 6.0 / 255.0, blue: 8.0 / 255.0),
             accentPrimary: Color(red: 255.0 / 255.0, green: 59.0 / 255.0, blue: 92.0 / 255.0),
             accentSecondary: Color(red: 212.0 / 255.0, green: 180.0 / 255.0, blue: 131.0 / 255.0)
-        ),
-            accentPrimary: Color(red: 44.0 / 255.0, green: 232.0 / 255.0, blue: 162.0 / 255.0),
-            accentSecondary: Color(red: 224.0 / 255.0, green: 79.0 / 255.0, blue: 95.0 / 255.0)
         ),
         HaoziSkinOption(
             id: "aurora_neural",
